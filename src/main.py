@@ -8,6 +8,7 @@ from aiogram import Bot, Dispatcher
 
 from google_sheets import SheetManager
 from bot import DIMiddleware, router
+from neuronets import transcribe, identify
 
 
 async def main():
@@ -18,7 +19,12 @@ async def main():
 
     # Добавляем middleware
     dp.update.middleware(DIMiddleware(
-        sheet_manager
+        # Экземпляр класса, отвечающего за работу с гугл-таблицами
+        sheet_manager,
+        # Функция на транскрибацию
+        transcribe,
+        # Функция на определение категории
+        identify
     ))
     # Подключаем роутер
     dp.include_router(router)

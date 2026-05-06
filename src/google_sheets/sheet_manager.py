@@ -9,3 +9,6 @@ class SheetManager(ISheetManager):
         :return:
         """
         pass
+
+    async def create_list(self, list_name: str) -> None:
+        pass

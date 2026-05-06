@@ -1,7 +1,6 @@
 """
 Тут твоя логика транскрибации
 """
-
 async def transcribe_openai(data: bytes) -> str:
     ...
 
